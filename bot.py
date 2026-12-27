@@ -31,7 +31,7 @@ def handle_text(message):
     if message.text == "💼 Our Services":
         bot.send_message(message.chat.id, "✅ Custom Telegram Bots\n✅ AI Integration\n✅ Web Development\n✅ Business Automation")
     elif message.text == "💰 Pricing":
-        bot.send_message(message.chat.id, "🔹 Basic Bot: $100\n🔹 AI Smart Bot: $250\n🔹 Full Automation: $500+")
+        bot.send_message(message.chat.id, "🔹 Basic Bot: $35\n🔹 AI Smart Bot: $80\n🔹 Full Automation: $150+")
     elif message.text == "📞 Book a Consultation":
         msg = bot.send_message(message.chat.id, "Please send your name and phone number or @username. Our manager will contact you shortly!")
         bot.register_next_step_handler(msg, save_lead)
