@@ -1,8 +1,16 @@
 import telebot
 from telebot import types
+from flask import Flask
+import threading
+import os
 
 TOKEN = "9070851147:AAFwNqJuEBaZe1aC0hKjdNUdXZ5YitDx-PQ"
 bot = telebot.TeleBot(TOKEN)
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Bot is running 24/7!"
 
 @bot.message_handler(commands=['start'])
 def start(message):
@@ -32,5 +40,10 @@ def save_lead(message):
     bot.send_message(message.chat.id, "✅ Thank you! Your request has been received. We will contact you soon.")
     print(f"NEW CLIENT LEAD: {message.text}")
 
-print("Bot is running...")
-bot.polling(none_stop=True)
+def run_bot():
+    bot.infinity_polling(skip_pending=True)
+
+if __name__ == "__main__":
+    threading.Thread(target=run_bot).start()
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
